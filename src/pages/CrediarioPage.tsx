@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/db/supabase';
+import MainLayout from '@/components/layouts/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,7 +17,7 @@ import type { Crediario, CrediarioParcela, Cliente, ParcelaStatus } from '@/type
 import {
   Plus, Search, ChevronDown, ChevronUp, DollarSign,
   AlertTriangle, CheckCircle2, Clock, User, CalendarDays,
-  CreditCard, X, Banknote, RefreshCw,
+  CreditCard, X, Banknote, RefreshCw, ArrowLeft,
 } from 'lucide-react';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 
@@ -61,6 +63,7 @@ const emptyForm = (): FormData => ({
 
 // ── componente principal ──────────────────────────────────────────────────────
 export default function CrediarioPage() {
+  const navigate = useNavigate();
   const [registros, setRegistros] = useState<Crediario[]>([]);
   const [clientes, setClientes] = useState<Cliente[]>([]);
   const [loading, setLoading] = useState(true);
@@ -72,6 +75,17 @@ export default function CrediarioPage() {
   const [saving, setSaving] = useState(false);
   const [pagandoParcela, setPagandoParcela] = useState<string | null>(null);
   const { notify, requestPermission } = usePushNotifications();
+
+  useEffect(() => {
+    const handleBack = (event: KeyboardEvent) => {
+      if (event.altKey && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        navigate('/dashboard');
+      }
+    };
+    window.addEventListener('keydown', handleBack);
+    return () => window.removeEventListener('keydown', handleBack);
+  }, [navigate]);
 
   // ── carregamento ────────────────────────────────────────────────────────────
   const load = useCallback(async () => {
@@ -227,12 +241,25 @@ export default function CrediarioPage() {
 
   // ── render ──────────────────────────────────────────────────────────────────
   return (
+    <MainLayout>
     <div className="space-y-4 animate-fade-in">
       {/* Cabeçalho */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-balance">Crediário / Fiado</h1>
-          <p className="text-xs text-muted-foreground">Vendas a prazo e controle de parcelas</p>
+        <div className="flex items-start gap-2 min-w-0">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="shrink-0 -ml-2"
+            onClick={() => navigate('/dashboard')}
+            aria-label="Voltar para a página principal"
+            title="Voltar para a página principal (Alt + ←)"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </Button>
+          <div className="min-w-0">
+            <h1 className="text-xl font-bold text-balance">Crediário / Fiado</h1>
+            <p className="text-xs text-muted-foreground">Vendas a prazo e controle de parcelas</p>
+          </div>
         </div>
         <Button onClick={() => { setForm(emptyForm()); setDialogAberto(true); }} className="shrink-0 gap-1.5">
           <Plus className="w-4 h-4" />
@@ -539,5 +566,6 @@ export default function CrediarioPage() {
         </DialogContent>
       </Dialog>
     </div>
+    </MainLayout>
   );
 }

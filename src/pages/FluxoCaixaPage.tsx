@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/db/supabase';
+import MainLayout from '@/components/layouts/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,7 +16,7 @@ import { cn } from '@/lib/utils';
 import type { FinanceiroLancamento, FinanceiroCategoria, LancamentoTipo } from '@/types/types';
 import {
   Plus, TrendingUp, TrendingDown, DollarSign, RefreshCw,
-  Pencil, Trash2, X, Check, AlertCircle, Wallet, FileDown, Loader2,
+  Pencil, Trash2, X, Check, AlertCircle, Wallet, FileDown, Loader2, ArrowLeft,
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -55,6 +57,7 @@ const emptyForm = (tipo: LancamentoTipo = 'despesa'): FormData => ({
 
 // ── página ───────────────────────────────────────────────────────────────────
 export default function FluxoCaixaPage() {
+  const navigate = useNavigate();
   const [lancamentos, setLancamentos] = useState<FinanceiroLancamento[]>([]);
   const [categorias, setCategorias] = useState<FinanceiroCategoria[]>([]);
   const [vendas, setVendas] = useState<{ tipo: string; total: number; created_at: string }[]>([]);
@@ -69,6 +72,17 @@ export default function FluxoCaixaPage() {
   const [abaAtiva, setAbaAtiva] = useState<LancamentoTipo | 'todos'>('todos');
   const [gerandoPDF, setGerandoPDF] = useState(false);
   const relatorioRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleBack = (event: KeyboardEvent) => {
+      if (event.altKey && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        navigate('/dashboard');
+      }
+    };
+    window.addEventListener('keydown', handleBack);
+    return () => window.removeEventListener('keydown', handleBack);
+  }, [navigate]);
 
   // ── carregamento ────────────────────────────────────────────────────────────
   const load = useCallback(async () => {
@@ -238,6 +252,7 @@ export default function FluxoCaixaPage() {
 
   // ── render ──────────────────────────────────────────────────────────────────
   return (
+    <MainLayout>
     <div className="space-y-4 animate-fade-in">
       {/* Componente oculto para geração de PDF */}
       <FluxoCaixaRelatorio
@@ -252,9 +267,21 @@ export default function FluxoCaixaPage() {
       {/* Cabeçalho */}
       <div className="flex flex-col gap-3">
         <div className="flex items-start justify-between gap-2">
-          <div>
-            <h1 className="text-xl font-bold text-balance">Fluxo de Caixa</h1>
-            <p className="text-xs text-muted-foreground">Controle de despesas e receitas</p>
+          <div className="flex items-start gap-2 min-w-0">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="shrink-0 -ml-2"
+              onClick={() => navigate('/dashboard')}
+              aria-label="Voltar para a página principal"
+              title="Voltar para a página principal (Alt + ←)"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </Button>
+            <div className="min-w-0">
+              <h1 className="text-xl font-bold text-balance">Fluxo de Caixa</h1>
+              <p className="text-xs text-muted-foreground">Controle de despesas e receitas</p>
+            </div>
           </div>
           <Button
             variant="outline"
@@ -581,6 +608,7 @@ export default function FluxoCaixaPage() {
         </DialogContent>
       </Dialog>
     </div>
+    </MainLayout>
   );
 }
 
