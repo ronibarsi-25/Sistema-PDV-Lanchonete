@@ -32,6 +32,9 @@ history/*.json
 package.json.[0-9]*
 .native-wind-cache
 .vite
+
+# Electron / instalador
+release
 .env
 .env.*
 !.env.example

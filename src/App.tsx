@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner';
 import { toast } from '@/components/ui/sonner';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
@@ -52,6 +52,7 @@ const GuardedRoute: React.FC<{ element: React.ReactNode; isPublic?: boolean }> =
 
 const ToastListener: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!user) return;
@@ -77,7 +78,7 @@ const ToastListener: React.FC = () => {
       if (vencidas && vencidas > 0) {
         toast.warning(`${vencidas} parcela${vencidas > 1 ? 's' : ''} vencida${vencidas > 1 ? 's' : ''} no crediário`, {
           description: 'Acesse o módulo Crediário para regularizar',
-          action: { label: 'Ver', onClick: () => { window.location.href = '/crediario'; } },
+          action: { label: 'Ver', onClick: () => navigate('/crediario') },
           duration: 8000,
         });
       }
@@ -114,6 +115,9 @@ const AppRoutes: React.FC = () => {
     </>
   );
 };
+
+const isElectron = typeof window !== 'undefined' && Boolean(window.electronAPI?.isElectron);
+const Router = isElectron ? HashRouter : BrowserRouter;
 
 const App: React.FC = () => {
   return (
