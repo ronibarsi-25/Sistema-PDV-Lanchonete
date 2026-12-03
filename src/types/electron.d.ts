@@ -6,6 +6,7 @@ declare global {
       isElectron: boolean;
       platform: string;
       version: string;
+      getMachineId: () => Promise<string>;
     };
   }
 }

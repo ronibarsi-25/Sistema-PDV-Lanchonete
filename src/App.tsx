@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { toast } from '@/components/ui/sonner';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
+import { LicenseGate } from '@/components/LicenseGate';
 import { routes } from './routes';
 import { supabase } from '@/db/supabase';
 
@@ -123,10 +124,12 @@ const App: React.FC = () => {
   return (
     <Router>
       <ThemeProvider>
-        <AuthProvider>
-          <AppRoutes />
-          <Toaster richColors position="top-right" />
-        </AuthProvider>
+        <LicenseGate>
+          <AuthProvider>
+            <AppRoutes />
+            <Toaster richColors position="top-right" />
+          </AuthProvider>
+        </LicenseGate>
       </ThemeProvider>
     </Router>
   );

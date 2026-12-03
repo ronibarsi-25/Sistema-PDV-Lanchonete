@@ -1,10 +1,20 @@
-const { app, BrowserWindow, Menu, shell } = require('electron');
+const { app, BrowserWindow, Menu, shell, ipcMain } = require('electron');
+const { machineIdSync } = require('node-machine-id');
 const path = require('node:path');
 const fs = require('node:fs');
 
 const isDev = !app.isPackaged;
 const devUrl = process.env.ELECTRON_START_URL || 'http://localhost:5173';
 const iconPath = path.join(__dirname, '..', 'build', 'icon.ico');
+
+ipcMain.handle('get-machine-id', () => {
+  try {
+    return machineIdSync();
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new Error(`Não foi possível obter o ID da máquina: ${detail}`);
+  }
+});
 
 function createWindow() {
   const window = new BrowserWindow({
