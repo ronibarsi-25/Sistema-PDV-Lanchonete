@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/db/supabase';
+import { GoogleSyncButton } from '@/components/calendar/GoogleSyncButton';
 import MainLayout from '@/components/layouts/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -159,6 +160,21 @@ const ReservasPage: React.FC = () => {
                       {r.observacao && <p className="text-xs text-muted-foreground mt-0.5 truncate">{r.observacao}</p>}
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
+                      <GoogleSyncButton
+                        tabela="reservas_mesa"
+                        registroId={r.id}
+                        eventId={r.google_event_id ?? null}
+                        titulo={`Reserva de mesa — ${r.cliente_nome ?? 'Cliente'}`}
+                        descricao={`Reserva para ${r.pessoas} pessoas${r.observacao ? ` · ${r.observacao}` : ''}`}
+                        local="Lanchonete"
+                        inicioISO={r.data_hora}
+                        fimISO={new Date(new Date(r.data_hora).getTime() + 90 * 60 * 1000).toISOString()}
+                        onChange={(eventId) =>
+                          setReservas((prev) =>
+                            prev.map((item) => (item.id === r.id ? { ...item, google_event_id: eventId } : item))
+                          )
+                        }
+                      />
                       {r.status === 'confirmada' && (
                         <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => handleCancel(r.id)}>
                           Cancelar

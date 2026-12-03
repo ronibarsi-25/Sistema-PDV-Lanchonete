@@ -23,6 +23,7 @@ import AgendamentosLavaJatoPage from './pages/AgendamentosLavaJatoPage';
 import ConveniosLavaJatoPage from './pages/ConveniosLavaJatoPage';
 import PDVPage from './pages/PDVPage';
 import RelatoriosPage from './pages/RelatoriosPage';
+import AgendaPage from './pages/AgendaPage';
 
 export interface RouteConfig {
   name: string;
@@ -46,6 +47,7 @@ export const routes: RouteConfig[] = [
   { name: 'Dashboard', path: '/dashboard', element: <DashboardPage /> },
   { name: 'PDV Unificado', path: '/pdv', element: <PDVPage /> },
   { name: 'Relatórios Gerenciais', path: '/relatorios', element: <RelatoriosPage /> },
+  { name: 'Agenda Google', path: '/agenda', element: <AgendaPage /> },
   { name: 'Mesas', path: '/mesas', element: <MesasPage /> },
   { name: 'Cozinha', path: '/cozinha', element: <CozinhaPage /> },
   { name: 'Delivery', path: '/delivery', element: <DeliveryPage /> },

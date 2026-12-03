@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/db/supabase';
+import { GoogleSyncButton } from '@/components/calendar/GoogleSyncButton';
 import MainLayout from '@/components/layouts/MainLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -158,6 +159,21 @@ const AgendamentosLavaJatoPage: React.FC = () => {
                       {r.observacao && <p className="text-xs text-muted-foreground truncate">{r.observacao}</p>}
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
+                      <GoogleSyncButton
+                        tabela="agendamentos_lavajato"
+                        registroId={r.id}
+                        eventId={r.google_event_id ?? null}
+                        titulo={`Lava-Jato — ${r.veiculo_placa}`}
+                        descricao={`${r.veiculo_modelo ?? 'Veículo'} · ${r.servicos.join(', ')}${r.observacao ? ` · ${r.observacao}` : ''}`}
+                        local="Lava-Jato"
+                        inicioISO={r.data_hora}
+                        fimISO={new Date(new Date(r.data_hora).getTime() + 60 * 60 * 1000).toISOString()}
+                        onChange={(eventId) =>
+                          setAgendamentos((prev) =>
+                            prev.map((item) => (item.id === r.id ? { ...item, google_event_id: eventId } : item))
+                          )
+                        }
+                      />
                       {r.status === 'confirmado' && (
                         <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => handleCancel(r.id)}>Cancelar</Button>
                       )}

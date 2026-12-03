@@ -22,6 +22,12 @@ export const TODAS_AS_TELAS: TelaDefinicao[] = [
     grupo: 'Geral',
   },
   {
+    path: '/agenda',
+    label: 'Agenda Google',
+    descricao: 'Compromissos sincronizados com o Google Calendar',
+    grupo: 'Geral',
+  },
+  {
     path: '/relatorios',
     label: 'Relatórios Gerenciais',
     descricao: 'Relatórios analíticos de vendas, compras, fluxo e cancelamentos',
@@ -135,8 +141,8 @@ export const TODAS_AS_TELAS: TelaDefinicao[] = [
 /** Padrões por cargo quando o operador ainda não tem personalização individual */
 export const TELAS_PADRAO_POR_ROLE: Record<UserRole, string[]> = {
   admin: TODAS_AS_TELAS.map((t) => t.path),
-  lavajato: ['/dashboard', '/lavajato', '/convenios-lavajato', '/agendamentos-lavajato', '/servicos'],
-  lanchonete: ['/dashboard', '/mesas', '/cozinha', '/delivery', '/reservas', '/produtos'],
+  lavajato: ['/dashboard', '/lavajato', '/convenios-lavajato', '/agendamentos-lavajato', '/servicos', '/agenda'],
+  lanchonete: ['/dashboard', '/mesas', '/cozinha', '/delivery', '/reservas', '/produtos', '/agenda'],
   cozinha: ['/cozinha'],
   garcom: ['/mesas', '/delivery', '/reservas'],
   caixa: ['/dashboard', '/pdv', '/caixa', '/crediario', '/clientes'],
@@ -171,7 +177,7 @@ export function obterTelasPermitidasDoUsuario(profile: Profile | null): string[]
 
   // Setores estritos (RBAC rigoroso): não podem transitar para telas de outros setores
   if (profile.role === 'lavajato') {
-    const permitidasLavajato = ['/dashboard', '/lavajato', '/convenios-lavajato', '/agendamentos-lavajato', '/servicos'];
+    const permitidasLavajato = ['/dashboard', '/lavajato', '/convenios-lavajato', '/agendamentos-lavajato', '/servicos', '/agenda'];
     if (profile.telas_permitidas && Array.isArray(profile.telas_permitidas) && profile.telas_permitidas.length > 0) {
       return profile.telas_permitidas.filter(p => permitidasLavajato.includes(p));
     }
@@ -179,7 +185,7 @@ export function obterTelasPermitidasDoUsuario(profile: Profile | null): string[]
   }
 
   if (profile.role === 'lanchonete') {
-    const permitidasLanchonete = ['/dashboard', '/mesas', '/cozinha', '/delivery', '/reservas', '/produtos'];
+    const permitidasLanchonete = ['/dashboard', '/mesas', '/cozinha', '/delivery', '/reservas', '/produtos', '/agenda'];
     if (profile.telas_permitidas && Array.isArray(profile.telas_permitidas) && profile.telas_permitidas.length > 0) {
       return profile.telas_permitidas.filter(p => permitidasLanchonete.includes(p));
     }

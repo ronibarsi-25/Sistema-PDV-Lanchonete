@@ -300,6 +300,7 @@ export interface ReservaMesa {
   pessoas: number;
   observacao: string | null;
   status: string;
+  google_event_id: string | null;
   created_at: string;
 }
 
@@ -314,6 +315,7 @@ export interface AgendamentoLavaJato {
   servicos: string[];
   observacao: string | null;
   status: string;
+  google_event_id: string | null;
   created_at: string;
 }
 

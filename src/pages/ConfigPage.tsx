@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { LogoUploader } from '@/components/empresa/LogoUploader';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
@@ -349,6 +350,12 @@ export default function ConfigPage() {
                   <div className="py-8 text-center text-sm text-muted-foreground">Carregando...</div>
                 ) : (
                   <>
+                    <LogoUploader
+                      logoUrl={config?.logo_url ?? null}
+                      configId={config?.id ?? null}
+                      nomeFantasia={nomeFantasia}
+                      onUpdated={(url) => setConfig((prev) => (prev ? { ...prev, logo_url: url } : prev))}
+                    />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <Label className="text-xs">Nome Fantasia (Cabeçalho do Cupom)</Label>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
+import { useEmpresaBranding } from '@/hooks/useEmpresaBranding';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -49,6 +50,7 @@ import {
   Bell,
   AlertTriangle,
   CalendarClock,
+  CalendarDays,
   Building2,
   Briefcase,
   Calendar,
@@ -75,6 +77,7 @@ const navItems: NavItem[] = [
   { label: 'Dashboard',     path: '/dashboard',   icon: LayoutDashboard, group: 'geral' },
   { label: 'PDV Unificado', path: '/pdv',         icon: Store,           group: 'geral' },
   { label: 'Relatórios',    path: '/relatorios',  icon: BarChart3,       group: 'geral' },
+  { label: 'Agenda',        path: '/agenda',      icon: CalendarDays,    group: 'geral' },
   { label: 'Caixa',         path: '/caixa',        icon: Receipt,         group: 'geral' },
   { label: 'Crediário',     path: '/crediario',    icon: CreditCard,      group: 'geral' },
   { label: 'Fluxo de Caixa',path: '/fluxo-caixa', icon: TrendingDown,    group: 'geral' },
@@ -109,16 +112,17 @@ interface SidebarContentProps {
 const SidebarContent: React.FC<SidebarContentProps> = ({ onItemClick }) => {
   const location = useLocation();
   const { profile, temAcessoTela } = useAuth();
+  const { nomeFantasia, logoUrl } = useEmpresaBranding();
 
   const visibleItems = navItems.filter((item) => {
     if (item.adminOnly && profile?.role !== 'admin') return false;
 
     // Isolamento estrito por setor conforme perfil (RBAC)
     if (profile?.role === 'lavajato') {
-      const allowedLavaJato = ['/dashboard', '/lavajato', '/convenios-lavajato', '/agendamentos-lavajato', '/servicos'];
+      const allowedLavaJato = ['/dashboard', '/lavajato', '/convenios-lavajato', '/agendamentos-lavajato', '/servicos', '/agenda'];
       if (!allowedLavaJato.includes(item.path)) return false;
     } else if (profile?.role === 'lanchonete') {
-      const allowedLanchonete = ['/dashboard', '/mesas', '/cozinha', '/delivery', '/reservas', '/produtos'];
+      const allowedLanchonete = ['/dashboard', '/mesas', '/cozinha', '/delivery', '/reservas', '/produtos', '/agenda'];
       if (!allowedLanchonete.includes(item.path)) return false;
     } else if (profile?.role === 'caixa') {
       const allowedCaixa = ['/dashboard', '/pdv', '/caixa', '/crediario', '/clientes'];
@@ -140,12 +144,20 @@ const SidebarContent: React.FC<SidebarContentProps> = ({ onItemClick }) => {
       {/* Logo */}
       <div className="p-4 border-b border-sidebar-border">
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary">
-            <UtensilsCrossed className="w-4 h-4 text-primary-foreground" />
-          </div>
-          <div>
-            <p className="text-sm font-bold text-sidebar-foreground">{"Sistema PDV"}</p>
-            <p className="text-xs text-sidebar-foreground/60">Lanchonete & Lava-Jato</p>
+          {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt={`Logotipo ${nomeFantasia ?? 'da empresa'}`}
+              className="h-8 w-8 rounded-lg object-contain bg-sidebar-accent/40 p-0.5 shrink-0"
+            />
+          ) : (
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary shrink-0">
+              <UtensilsCrossed className="w-4 h-4 text-primary-foreground" />
+            </div>
+          )}
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-sidebar-foreground truncate">{nomeFantasia || 'Sistema PDV'}</p>
+            <p className="text-xs text-sidebar-foreground/60 truncate">Lanchonete & Lava-Jato</p>
           </div>
         </div>
       </div>
@@ -322,6 +334,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
     navigate('/login');
   };
 
+  const { logoUrl } = useEmpresaBranding();
   const currentItem = navItems.find(item => item.path === location.pathname);
 
   return (
@@ -360,6 +373,10 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               <SidebarContent onItemClick={() => setMobileOpen(false)} />
             </SheetContent>
           </Sheet>
+
+          {logoUrl && (
+            <img src={logoUrl} alt="Logotipo da empresa" className="lg:hidden h-7 w-7 rounded object-contain shrink-0" />
+          )}
 
           <div className="flex-1 min-w-0">
             <h1 className="text-sm font-semibold text-foreground truncate">

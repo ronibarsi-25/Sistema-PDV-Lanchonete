@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from '@/components/ui/sonner';
 import { UtensilsCrossed, Eye, EyeOff, Car } from 'lucide-react';
+import { useEmpresaBranding } from '@/hooks/useEmpresaBranding';
 
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -39,20 +40,30 @@ const LoginPage: React.FC = () => {
     setLoading(false);
   };
 
+  const { nomeFantasia, logoUrl } = useEmpresaBranding();
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-muted/30 to-background p-4">
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="flex flex-col items-center mb-6">
-          <div className="flex items-center justify-center gap-3 mb-3">
-            <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary shadow-md">
-              <UtensilsCrossed className="w-6 h-6 text-primary-foreground" />
+          {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt={`Logotipo ${nomeFantasia ?? 'da empresa'}`}
+              className="h-16 w-auto max-w-[220px] object-contain mb-3"
+            />
+          ) : (
+            <div className="flex items-center justify-center gap-3 mb-3">
+              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary shadow-md">
+                <UtensilsCrossed className="w-6 h-6 text-primary-foreground" />
+              </div>
+              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-lavajato shadow-md">
+                <Car className="w-6 h-6 text-lavajato-foreground" />
+              </div>
             </div>
-            <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-lavajato shadow-md">
-              <Car className="w-6 h-6 text-lavajato-foreground" />
-            </div>
-          </div>
-          <h1 className="text-xl font-bold text-foreground text-balance text-center">Sistema PDV</h1>
+          )}
+          <h1 className="text-xl font-bold text-foreground text-balance text-center">{nomeFantasia || 'Sistema PDV'}</h1>
           <p className="text-sm text-muted-foreground text-center">Lanchonete & Lava-Jato</p>
         </div>
 

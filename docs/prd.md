@@ -1,174 +1,152 @@
-# Documento de Requisitos
+# Requirements Document
 
-## 1. Visão Geral da Aplicação
+## 1. Application Overview
 
-**Nome da Aplicação**: Sistema PDV Lanchonete e Lava-Jato
+**Application Name**: Snack Bar & Car Wash POS System
 
-**Descrição**: Sistema web integrado de ponto de venda, gestão operacional e financeira para lanchonetes e lava-jatos. O sistema dispõe de controle de acesso estrito baseado em papéis (RBAC), garantindo que cada operador acesse exclusivamente os módulos do seu setor, proteção ativa de rotas, PDV unificado, personalização visual de temas e cores da interface, gestão de comandas, serviços de lava-jato, financeiro e relatórios.
+**Description**: An integrated web-based Point of Sale (POS), operational, and financial management system tailored for combined snack bar and car wash businesses. The system features strict Role-Based Access Control (RBAC), route guarding, unified POS checkout, customizable visual themes and color palettes, table and command management, car wash queuing, financial tracking, company logo customization, and bidirectional appointment synchronization with Google Calendar via Edge Functions.
 
-## 2. Usuários e Cenários de Uso
+## 2. Users and Core Scenarios
 
-### 2.1 Perfis de Usuário (Roles)
-- **Administrador (`admin`)**: Acesso irrestrito a todos os módulos, configurações de usuários, configurações visuais e do sistema, autorizações e relatórios consolidados.
-- **Operador de Lava-Jato (`lavajato`)**: Acesso exclusivo ao módulo de Lava-Jato (Fila de Veículos, Serviços de Lavagem, Agendamentos e Gestão de Convênios/Frotas) e preferências visuais próprias.
-- **Atendente/Operador de Lanchonete (`lanchonete`)**: Acesso exclusivo ao módulo de Lanchonete (Mesas, Comandas Mobile, KDS Cozinha, Tele-Entrega e Catálogo de Produtos) e preferências visuais próprias.
-- **Operador de Caixa (`caixa`)**: Acesso ao terminal de PDV unificado, abertura/fechamento de turno, suprimento, sangria e recebimento de vendas/faturas.
-- **Financeiro (`financeiro`)**: Acesso aos módulos de Contas a Pagar, Contas a Receber, Fluxo de Caixa, Crediário e Relatórios Financeiros.
+### 2.1 User Roles
+- **Administrator (`admin`)**: Full access to all business modules, user management, system and company settings (including logo uploads and calendar integration), thermal printer settings, and consolidated reporting.
+- **Car Wash Operator (`lavajato`)**: Dedicated access to Car Wash operations (Vehicle Queue, Services, Appointments with Google Calendar sync, and Fleet/Partner Management).
+- **Snack Bar Operator (`lanchonete`)**: Dedicated access to Snack Bar operations (Tables & Reservations with Google Calendar sync, Mobile Orders, Kitchen Display System - KDS, Delivery, and Product Catalog).
+- **Cashier (`caixa`)**: Dedicated access to the Unified POS terminal, cash register opening/closing, cash drop/inflow operations, and billing.
+- **Financial Operator (`financeiro`)**: Dedicated access to Accounts Payable, Accounts Receivable, Cash Flow, Store Credit (Crediario), and Financial Reports.
 
-### 2.2 Cenários de Uso Principais
-- Usuário efetua login e é autenticado com base no perfil (`role`), sendo redirecionado à tela inicial do seu setor com o tema visual e esquema de cores previamente salvos aplicados automaticamente.
-- Usuário altera a paleta de cores ou alterna entre modo claro e escuro através do menu de perfil ou painel de configurações, observando a mudança visual instantânea em toda a interface sem necessidade de recarregar a página.
-- Menu lateral (sidebar) e dashboard renderizam estritamente os itens correspondentes ao perfil do usuário ativo.
-- Tentativas de acesso direto digitando URLs restritas no navegador são interceptadas com bloqueio imediato e redirecionamento para a página permitida.
-- Operador de lava-jato gerencia a fila e lança serviços sem interferência de telas da lanchonete ou financeiro.
-- Atendente de lanchonete lança comandas e acompanha pedidos na cozinha.
-- Administrador gerencia usuários, atribui papéis de acesso e ajusta parâmetros do sistema.
+### 2.2 Core Scenarios
+- An administrator configures the company branding by uploading a logo in Settings, which immediately appears on the login screen and global header.
+- Operators schedule table reservations or car wash appointments and synchronize them directly to Google Calendar, with visual indicators of sync status and options to update or unlink events.
+- Users access the integrated Calendar agenda tab to view upcoming scheduled events across defined date windows and time zones.
+- If Google Calendar is not yet authorized, the application presents a clear connection prompt without disrupting normal application workflows.
+- Authenticated users navigate strictly within their role-permitted modules, with saved visual theme preferences (Dark/Light mode and accent color) loaded seamlessly.
 
-## 3. Estrutura de Páginas e Funcionalidades
+## 3. Page Structure and Key Features
 
-### 3.1 Estrutura de Páginas
+### 3.1 Page Structure
 
 ```
-├── Autenticação
-│   └── Login
-├── Dashboard (Visão Condicional por Perfil)
-├── PDV Unificado (Frente de Caixa)
-│   ├── Terminal de Vendas e Cobrança
-│   ├── Abertura e Fechamento de Turno
-│   └── Suprimento e Sangria
-├── Módulo Lanchonete
-│   ├── Mesas
-│   ├── Comandas Mobile
-│   ├── KDS Cozinha
-│   ├── Tele-Entrega
-│   └── Catálogo de Produtos
-├── Módulo Lava-Jato
-│   ├── Fila de Veículos
-│   ├── Serviços de Lava-Jato
-│   ├── Agendamentos
-│   └── Convênios e Frotas
-├── Módulo Crediário
-│   ├── Vendas a Prazo
-│   └── Baixa de Parcelas
-├── Módulo Financeiro
-│   ├── Contas a Pagar
-│   ├── Contas a Receber
-│   └── Fluxo de Caixa
-├── Central de Relatórios
-│   ├── Relatório de Vendas
-│   ├── Relatório de Fechamento de Caixa
-│   ├── Relatório de Cancelamentos
-│   ├── Relatório de Lava-Jato
-│   ├── Relatório de Crediário
-│   └── Relatório Financeiro e DRE
-└── Configurações
-    ├── Gestão de Usuários e Perfis (RBAC)
-    ├── Personalização de Temas e Aparência
-    └── Configurações de Impressão Térmica
+├── Authentication
+│   └── Login (With Company Logo display / fallback)
+├── Global Header
+│   ├── Company Logo Display (With fallback icon)
+│   └── User Profile & Quick Theme Selector
+├── Dashboard (Role-conditional view)
+├── Unified POS
+│   ├── Sales & Checkout Terminal
+│   ├── Cash Register Shift Open/Close
+│   └── Inflow & Outflow (Sangria / Suprimento)
+├── Snack Bar Module
+│   ├── Tables & Table Reservations (with Google Calendar Sync)
+│   ├── Mobile Orders
+│   ├── Kitchen Display System (KDS)
+│   ├── Delivery Management
+│   └── Product Catalog
+├── Car Wash Module
+│   ├── Vehicle Queue
+│   ├── Service Catalog
+│   ├── Car Wash Appointments (with Google Calendar Sync)
+│   └── Fleet & Partner Agreements
+├── Integrated Calendar (Agenda View)
+│   ├── Upcoming Events List & Date Filter
+│   └── Calendar Connection Status
+├── Store Credit Module
+│   ├── Term Sales
+│   └── Installment Settlements
+├── Financial Module
+│   ├── Accounts Payable
+│   ├── Accounts Receivable
+│   └── Cash Flow
+├── Reports Center
+│   ├── Sales Reports
+│   ├── Cash Register Reports
+│   ├── Void & Cancellation Reports
+│   ├── Car Wash Reports
+│   ├── Credit Reports
+│   └── Financial & Income Statement Reports
+└── System Settings
+    ├── Company Configuration (Logo Upload, Replacement, and Removal)
+    ├── Google Calendar Integration Configuration
+    ├── User & Role Management (RBAC)
+    ├── Themes & Appearance Customization
+    └── Thermal Printer Settings
 ```
 
-### 3.2 Funcionalidades por Página
+### 3.2 Feature Descriptions
 
-#### 3.2.1 Autenticação e Proteção de Rotas
-- Login com credenciais individuais.
-- Recuperação do perfil (`role`) e das preferências visuais do usuário.
-- Direcionamento automático pós-login para o módulo autorizado.
-- Interceptação e bloqueio de navegação manual para URLs não autorizadas.
+#### 3.2.1 Authentication & Global Header
+- **Login Page**: User authentication with credentials. Displays the uploaded company logo or falls back to the default system icon.
+- **Global Header**: Renders the dynamic company logo, role indicator, and quick-toggle menu for light/dark mode and preset color palettes.
 
-#### 3.2.2 Dashboard Condicional e Cabeçalho Global
-- Exibição de métricas e atalhos restritos ao perfil do usuário ativo.
-- Cabeçalho global com menu de usuário contendo atalho rápido para alternância de tema (modo claro/escuro e seletor rápido de paleta de cores).
+#### 3.2.2 Company Configuration (Logo Upload)
+- **Upload Interface**: Dedicated section in Settings > Company tab to upload company logo image files.
+- **Image Constraints & Processing**: Accepts JPEG, PNG, WEBP, GIF, and AVIF formats with a 1 MB file size limit; performs client-side compression to WEBP format (1080p max resolution at 0.8 quality factor) when necessary.
+- **Feedback & Management**: Displays real-time upload progress bar, success/error notifications, preview, and options to update or remove existing logo.
+- **Persistence**: Persists the resulting image URL in company configuration storage.
 
-#### 3.2.3 PDV Unificado (Frente de Caixa)
-- Abertura de turno com fundo de troco inicial.
-- Registro de suprimentos e sangrias com justificativa.
-- Cobrança de itens de lanchonete, serviços de lava-jato e quitação de crediário.
-- Fechamento de turno e emissão de comprovante térmico (80mm e 58mm).
+#### 3.2.3 Google Calendar Integration & Integrated Agenda
+- **Connection Management**: Connects with the owner's Google account via backend Edge Function routing; handles disconnected or unconfigured states gracefully with explanatory setup instructions.
+- **Agenda View**: Displays synchronized upcoming Google Calendar events with date range filtering, time zone display, and calendar selection.
+- **Event Creation from Operations**:
+  - Create Google Calendar events from Table Reservations (Title, Description, Location, Start/End Time, Time Zone).
+  - Create Google Calendar events from Car Wash Appointments (Title, Description, Location, Start/End Time, Time Zone).
+- **Event Updates & Unlinking**: Automatically pushes edits or cancellations to the associated Google Calendar event and allows manual unlinking.
+- **Visual Sync Badges**: Displays explicit status tags indicating whether a reservation or appointment is synced, pending, or unlinked.
+- **Secure Architecture**: All Google Calendar API communications are handled exclusively through server-side Edge Functions.
 
-#### 3.2.4 Módulo Lanchonete
-- Mesas: controle de status e encerramento de conta.
-- Comandas Mobile: lançamento rápido de itens por comanda.
-- KDS Cozinha: monitoramento de pedidos em tempo real.
-- Tele-Entrega: registro de pedidos com taxa de entrega e endereço.
-- Catálogo de Produtos: manutenção de itens e categorias.
+#### 3.2.4 Unified POS
+- Cash register shift opening with initial cash float.
+- Cash additions (suprimento) and cash removals (sangria) with mandatory reason entry.
+- Unified checkout for snack items, car wash services, and store credit collections.
+- Shift closure with receipt printing.
 
-#### 3.2.5 Módulo Lava-Jato
-- Fila de Veículos: controle de entrada, placa, modelo e status de lavagem.
-- Serviços de Lava-Jato: cadastro de tipos de serviço e preços.
-- Agendamentos: agendamento de horários para veículos.
-- Convênios e Frotas: gestão de empresas parceiras e frotas.
+#### 3.2.5 Snack Bar Operations
+- Table status tracking, reservation scheduling with calendar sync, mobile command entry, KDS queue management, and delivery order tracking.
 
-#### 3.2.6 Módulo Crediário
-- Registro de vendas a prazo para clientes cadastrados.
-- Controle de parcelas e realização de baixas com recibo.
+#### 3.2.6 Car Wash Operations
+- Live vehicle queue, service type pricing, customer vehicle appointment scheduling with calendar sync, and corporate fleet billing management.
 
-#### 3.2.7 Módulo Financeiro
-- Contas a Pagar: registro e liquidação de despesas.
-- Contas a Receber: controle de créditos e recebimentos pendentes.
-- Fluxo de Caixa: visualização consolidada de entradas, saídas e saldo.
+#### 3.2.7 Financial & Reporting Modules
+- Payables, receivables, and cash flow balance tracking.
+- Filterable reporting for sales, cancellations, cash register sessions, and financial statements with export to PDF and Excel.
 
-#### 3.2.8 Central de Relatórios
-- Relatórios operacionais e financeiros filtrados por período:
-  - Vendas;
-  - Fechamento de Caixa;
-  - Cancelamentos e Estornos com justificativa;
-  - Lava-Jato;
-  - Crediário;
-  - Financeiro e DRE Gerencial.
-- Exportação de dados para PDF e Excel (.xlsx).
+#### 3.2.8 Visual Theme Settings & RBAC
+- Light and dark theme toggle and selection of preset accent color palettes with instant preview.
+- User account management enforcing strict single-role assignment (`admin`, `lavajato`, `lanchonete`, `caixa`, `financeiro`).
 
-#### 3.2.9 Configurações do Sistema
-- **Gestão de Usuários e Perfis (RBAC)**: Cadastro e edição de usuários com perfil obrigatório (`admin`, `lavajato`, `lanchonete`, `caixa`, `financeiro`).
-- **Personalização de Temas e Aparência**:
-  - Seleção entre modo Claro e modo Escuro.
-  - Escolha entre paletas de cores de destaque pré-definidas para a interface.
-  - Pré-visualização e aplicação imediata na interface sem necessidade de recarregar a página.
-  - Armazenamento persistente da preferência visual do usuário.
-- **Configurações de Impressão Térmica**: Definição do formato padrão (80mm ou 58mm).
+## 4. Business Rules and Core Logic
 
-## 4. Regras de Negócio e Lógica
+1. **Calendar Synchronization Flow**: Every table reservation and car wash appointment record stores the external Google Calendar Event ID when synced. Updates to dates or descriptions invoke Edge Function sync routines; deleting or unlinking removes the linkage without breaking local records.
+2. **Google API Security**: Browser clients must never make direct calls with Google API credentials; all requests pass through backend Edge Functions.
+3. **Logo Fallback Rule**: If no custom logo URL is present in the company configuration, the UI displays the standard application default brand icon in the header and login screen.
+4. **Role Route Enforcement**: Route protection intercepts unauthorized URL navigation attempts, displaying an access denied notice and redirecting the user to their permitted home module.
+5. **Theme Persistence**: User appearance preferences (light/dark mode and chosen palette) are saved to persistent storage and applied immediately across all components without page refresh.
+6. **Cancellation Authorization**: Canceling confirmed orders, table tabs, or closed transactions requires administrator credentials and a mandatory justification log.
 
-### 4.1 Controle de Acesso Baseado em Papéis (RBAC)
-- Cada usuário possui um único perfil ativo (`admin`, `lavajato`, `lanchonete`, `caixa`, `financeiro`).
-- Perfis visualizam estritamente os módulos autorizados no menu lateral e rotas protegidas.
-- Tentativas de acesso direto a rotas não permitidas são bloqueadas imediatamente, redirecionando o usuário à sua área permitida.
+## 5. Exceptions and Edge Cases
 
-### 4.2 Gestão e Persistência de Temas e Cores
-- O sistema disponibiliza suporte completo aos modos Claro e Escuro, além de uma seleção de paletas de cores pré-configuradas.
-- A alteração do tema ou da cor de destaque deve ser aplicada em tempo real em todos os componentes da interface, sem recarregamento da página (sem refresh).
-- A preferência visual selecionada é gravada de forma persistente, permanecendo ativa entre trocas de página e entre diferentes sessões de login do usuário.
-
-### 4.3 Autorização de Cancelamentos e Estornos
-- O cancelamento de itens, comandas ou vendas fechadas exige validação de credencial de administrador e justificativa obrigatória, gerando registro para auditoria.
-
-### 4.4 Impressão Térmica
-- Recibos e cupons adaptam o layout conforme a largura configurada (80mm ou 58mm).
-
-## 5. Situações Excepcionais e de Contorno
-
-| Situação | Tratamento |
+| Scenario | Handling |
 |---|---|
-| Usuário do Lava-Jato tenta acessar rota restrita (ex: `/cozinha` ou `/relatorios`) via digitação de URL | O sistema intercepta o acesso, bloqueia a renderização da página, emite aviso de permissão negada e redireciona para a tela inicial do Lava-Jato |
-| Usuário da Lanchonete tenta acessar rota restrita (ex: `/lava-jato` ou `/usuarios`) via URL | O sistema intercepta, bloqueia o acesso e redireciona para a tela inicial da Lanchonete com alerta amigável |
-| Usuário altera o tema/cor e atualiza o navegador ou faz novo login | O sistema carrega e aplica automaticamente a última preferência visual salva sem reverter ao padrão |
-| Usuário sem permissão tenta acionar operação de cancelamento no PDV | O sistema solicita autenticação de Administrador para liberação da ação |
-| Tentativa de registrar venda no PDV com o caixa fechado | O sistema bloqueia a venda e solicita a abertura de turno com fundo de troco |
-| Lançamento de sangria com valor superior ao disponível em dinheiro no caixa | O sistema impede a operação e exibe alerta de saldo físico insuficiente |
+| Google Calendar integration is not authorized or token is expired | System displays an informative \"Connection Required\" banner with instructions in the Agenda and scheduling modals without breaking the UI |
+| Google Calendar sync fails during reservation creation | The local reservation is saved successfully with a \"Sync Failed / Pending\" badge and a manual retry button is provided |
+| Uploaded logo file exceeds 1 MB or is in an unsupported format | Upload is rejected immediately with a descriptive validation error message |
+| User deletes the custom company logo in Settings | System removes the stored URL and instantly reverts the header and login screens to the default brand icon |
+| Unauthorized user attempts direct URL navigation to another department | System intercepts the request, blocks page rendering, and redirects to the user's default dashboard |
 
-## 6. Critérios de Aceitação
+## 6. Acceptance Criteria
 
-1. O administrador cadastra usuários associando obrigatoriamente um perfil de acesso (`admin`, `lavajato`, `lanchonete`, `caixa`, `financeiro`).
-2. Ao efetuar login com perfil `lavajato` ou `lanchonete`, o menu lateral e o dashboard exibem unicamente opções e métricas autorizadas para o setor correspondente, ocultando os demais módulos.
-3. Ao digitar manualmente no navegador uma URL não autorizada para o seu perfil, o usuário é bloqueado e redirecionado para a página do seu setor com mensagem de restrição.
-4. O usuário seleciona uma nova paleta de cores ou alterna entre modo claro e escuro nas Configurações ou no menu de usuário, e a interface atualiza visualmente de forma instantânea sem recarregar a página.
-5. O tema e a paleta de cores escolhidos pelo usuário permanecem salvos e são aplicados automaticamente ao navegar entre páginas e em novos logins.
-6. O operador de caixa realiza abertura/fechamento de turno, vendas e emissão de comprovantes térmicos no PDV Unificado.
-7. Cancelamentos de itens ou comandas exigem autenticação de administrador com registro de justificativa na auditoria.
+1. The administrator can upload, preview, replace, and delete a company logo (JPEG, PNG, WEBP, GIF, AVIF up to 1 MB), and the active logo renders on both the login screen and global header with default icon fallback.
+2. Users can create, update, and unlink Google Calendar events directly from table reservations and car wash appointments via backend Edge Functions.
+3. The integrated Agenda view displays upcoming Google Calendar events filtered by date range and selected calendar.
+4. When Google Calendar is disconnected, the system displays clear instructional connection states without throwing unhandled UI errors.
+5. Table reservations and car wash appointment tables display visual sync status badges indicating calendar integration state.
+6. Role-based access control enforces strict module isolation and URL route protection across all system profiles.
+7. Light/Dark theme switching and preset color palette selection apply instantly across the entire interface without page reload and persist across sessions.
 
-## 7. Funcionalidades Não Implementadas Nesta Versão
+## 7. Out of Scope for Current Version
 
-- Criação de paletas de cores personalizadas personalizadas via seletor hexadecimal livre (apenas paletas pré-definidas)
-- Emissão fiscal direta integrada com SEFAZ (NFC-e / NF-e)
-- Reconhecimento automático de placas por câmeras (OCR/LPR)
-- Portal de autoatendimento online para clientes finais
-- Conciliação bancária automatizada por arquivo OFX
+- Custom free-form hex color picker for interface styling (restricted to pre-configured palettes).
+- Direct fiscal invoice generation with governmental tax authorities (NFC-e / NF-e).
+- Automatic license plate recognition (ALPR) via live cameras.
+- Customer-facing public self-service booking portal.
