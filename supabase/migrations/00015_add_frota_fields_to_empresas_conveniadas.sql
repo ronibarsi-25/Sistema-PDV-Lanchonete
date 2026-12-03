@@ -1,0 +1,12 @@
+ALTER TABLE empresas_conveniadas
+  ADD COLUMN IF NOT EXISTS quantidade_veiculos INTEGER DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS desconto_percentual NUMERIC(5,2) DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS dia_fechamento INTEGER DEFAULT 30,
+  ADD COLUMN IF NOT EXISTS prazo_pagamento_dias INTEGER DEFAULT 15,
+  ADD COLUMN IF NOT EXISTS gestor_nome TEXT,
+  ADD COLUMN IF NOT EXISTS gestor_whatsapp TEXT,
+  ADD COLUMN IF NOT EXISTS gestor_email TEXT,
+  ADD COLUMN IF NOT EXISTS veiculos_autorizados JSONB DEFAULT '[]'::jsonb;
+
+ALTER TABLE vendas
+  ADD COLUMN IF NOT EXISTS observacao TEXT;

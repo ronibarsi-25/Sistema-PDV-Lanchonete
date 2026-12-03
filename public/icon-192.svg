@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c4703a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a0522d;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3a7cc4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2a5a9a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Fundo arredondado -->
+  <rect width="192" height="192" rx="40" fill="url(#bg)"/>
+  <!-- Símbolo: prato/bandeja (lanchonete) -->
+  <ellipse cx="96" cy="108" rx="54" ry="8" fill="rgba(255,255,255,0.25)" />
+  <ellipse cx="96" cy="100" rx="44" ry="24" fill="rgba(255,255,255,0.15)" stroke="white" stroke-width="3" />
+  <!-- Borbulha hambúrguer simplificada -->
+  <path d="M68 92 Q96 76 124 92" stroke="white" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M72 100 Q96 88 120 100" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Faixa lava-jato inferior -->
+  <rect x="0" y="150" width="192" height="42" rx="0" fill="url(#accent)" opacity="0.85"/>
+  <rect x="0" y="148" width="192" height="4" fill="white" opacity="0.4"/>
+  <!-- Gotinhas de água -->
+  <circle cx="62" cy="167" r="6" fill="white" opacity="0.9"/>
+  <path d="M62 155 Q62 162 62 167" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="96" cy="167" r="6" fill="white" opacity="0.9"/>
+  <path d="M96 155 Q96 162 96 167" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="130" cy="167" r="6" fill="white" opacity="0.9"/>
+  <path d="M130 155 Q130 162 130 167" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <!-- Letras PDV -->
+  <text x="96" y="58" font-family="Arial, sans-serif" font-weight="700" font-size="28" fill="white" text-anchor="middle" letter-spacing="2">PDV</text>
+</svg>

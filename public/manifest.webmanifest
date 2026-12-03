@@ -1,0 +1,70 @@
+{
+  "name": "PDV Lanchonete & Lava-Jato",
+  "short_name": "PDV",
+  "description": "Sistema de ponto de venda para lanchonete e lava-jato com comandas, mesas, cozinha, delivery e fila de veículos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#c4703a",
+  "theme_color": "#c4703a",
+  "lang": "pt-BR",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mesas",
+      "short_name": "Mesas",
+      "description": "Gerenciar mesas e comandas",
+      "url": "/mesas",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Cozinha",
+      "short_name": "Cozinha",
+      "description": "Tela da cozinha em tempo real",
+      "url": "/cozinha",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Lava-Jato",
+      "short_name": "Lava-Jato",
+      "description": "Fila de veículos",
+      "url": "/lavajato",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Crediário",
+      "short_name": "Crediário",
+      "description": "Vendas a prazo e fiado",
+      "url": "/crediario",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Fluxo de Caixa",
+      "short_name": "Fluxo",
+      "description": "Despesas e receitas",
+      "url": "/fluxo-caixa",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml" }]
+    }
+  ]
+}

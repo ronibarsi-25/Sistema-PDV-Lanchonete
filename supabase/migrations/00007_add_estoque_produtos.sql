@@ -1,0 +1,2 @@
+
+ALTER TABLE produtos ADD COLUMN IF NOT EXISTS estoque numeric NOT NULL DEFAULT 0;
