@@ -15,6 +15,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { ThemeCustomizer } from '@/components/theme/ThemeCustomizer';
+import { useTheme } from '@/contexts/ThemeContext';
+import {
   LayoutDashboard,
   UtensilsCrossed,
   TableProperties,
@@ -46,6 +55,9 @@ import {
   FileSpreadsheet,
   BarChart3,
   Store,
+  Palette,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { useOfflineSync } from '@/hooks/useOfflineSync';
@@ -300,6 +312,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
+  const { mode, toggleMode } = useTheme();
   const { isInstallable, isInstalled, install } = usePWAInstall();
   const { isOnline, syncing, syncNow } = useOfflineSync();
 
@@ -373,6 +387,22 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             </span>
           )}
 
+          {/* Alternância rápida claro/escuro */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-9 w-9 shrink-0"
+            onClick={toggleMode}
+            title={mode === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
+          >
+            {mode === 'dark' ? (
+              <Sun className="w-5 h-5 text-muted-foreground" />
+            ) : (
+              <Moon className="w-5 h-5 text-muted-foreground" />
+            )}
+            <span className="sr-only">Alternar tema</span>
+          </Button>
+
           {/* Notification Bell */}
           <NotificationBell />
 
@@ -416,6 +446,10 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   Minha Tela Inicial
                 </DropdownMenuItem>
               )}
+              <DropdownMenuItem onClick={() => setThemeOpen(true)}>
+                <Palette className="w-4 h-4 mr-2" />
+                Tema e Aparência
+              </DropdownMenuItem>
               {isInstallable && !isInstalled && (
                 <>
                   <DropdownMenuSeparator />
@@ -439,6 +473,22 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
           {children}
         </main>
       </div>
+
+      {/* Modal de personalização de tema */}
+      <Dialog open={themeOpen} onOpenChange={setThemeOpen}>
+        <DialogContent className="max-w-[calc(100%-2rem)] md:max-w-lg max-h-[90dvh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-base flex items-center gap-2">
+              <Palette className="w-4 h-4 text-primary" />
+              Tema e Aparência
+            </DialogTitle>
+            <DialogDescription className="text-xs">
+              Escolha o modo de exibição e a paleta de cores do sistema. A alteração é aplicada na hora.
+            </DialogDescription>
+          </DialogHeader>
+          <ThemeCustomizer />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

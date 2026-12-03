@@ -20,6 +20,19 @@
     <!-- SEO / descrição -->
     <meta name="description" content="Sistema PDV para lanchonete e lava-jato com comandas, mesas, cozinha, delivery e fila de veículos." />
     <title>PDV Lanchonete & Lava-Jato</title>
+
+    <!-- Aplica o tema salvo antes da primeira pintura (evita flash de tema) -->
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('pdv-theme-mode');
+          var palette = localStorage.getItem('pdv-theme-palette') || 'laranja';
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-palette', palette);
+          document.documentElement.style.colorScheme = mode === 'dark' ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

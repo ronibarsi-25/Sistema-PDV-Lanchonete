@@ -23,10 +23,12 @@ import {
   CheckCircle2,
   SlidersHorizontal,
   ExternalLink,
+  Palette,
 } from 'lucide-react';
 import { CadastrarUsuarioDialog } from '@/components/admin/CadastrarUsuarioDialog';
 import { PermissoesUsuarioDialog } from '@/components/admin/PermissoesUsuarioDialog';
 import { ThermalReceiptModal, ThermalReceiptData, ThermalRollWidth } from '@/components/pdv/ThermalReceiptModal';
+import { ThemeCustomizer } from '@/components/theme/ThemeCustomizer';
 import { Link } from 'react-router-dom';
 
 const roleLabels: Record<string, string> = {
@@ -178,12 +180,12 @@ export default function ConfigPage() {
             Configurações do Sistema
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Gerencie dados cadastrais, layout de bobina térmica (80mm e 58mm) e contas de operadores
+            Gerencie dados cadastrais, aparência do sistema, layout de bobina térmica (80mm e 58mm) e contas de operadores
           </p>
         </div>
 
         <Tabs defaultValue="impressao" className="space-y-4">
-          <TabsList className="grid grid-cols-3 w-full max-w-md h-9">
+          <TabsList className="grid grid-cols-2 md:grid-cols-4 w-full max-w-xl h-auto md:h-9">
             <TabsTrigger value="impressao" className="text-xs gap-1.5">
               <Printer className="w-3.5 h-3.5" />
               Impressão Térmica
@@ -195,6 +197,10 @@ export default function ConfigPage() {
             <TabsTrigger value="usuarios" className="text-xs gap-1.5">
               <Users className="w-3.5 h-3.5" />
               Usuários
+            </TabsTrigger>
+            <TabsTrigger value="aparencia" className="text-xs gap-1.5">
+              <Palette className="w-3.5 h-3.5" />
+              Aparência
             </TabsTrigger>
           </TabsList>
 
@@ -555,6 +561,24 @@ export default function ConfigPage() {
                     </table>
                   </div>
                 )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* ── ABA 4: APARÊNCIA E TEMA ─────────────────────────────────────── */}
+          <TabsContent value="aparencia" className="space-y-4">
+            <Card className="shadow-card border-border/80">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <Palette className="w-4 h-4 text-primary" />
+                  Tema e Cores do Sistema
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  Personalize o modo de exibição (claro/escuro) e a paleta de cores de destaque. A preferência fica salva neste dispositivo.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ThemeCustomizer />
               </CardContent>
             </Card>
           </TabsContent>
